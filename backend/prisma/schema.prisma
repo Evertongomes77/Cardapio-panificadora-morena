@@ -1,0 +1,78 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+
+
+model Admin { 
+  id    Int     @id @default(autoincrement()) 
+  nome String 
+  email String @unique
+  senha String 
+  ativo Boolean @default(true)
+  criado_em DateTime @db.Timestamp(6) @default(now())
+  atualizado_em DateTime @db.Timestamp(6) @updatedAt
+  sessoes SessaoAdmin[]
+  token_redefinicao TokenRedefinicaoSenha[]
+}
+
+model Categoria {
+  id            Int        @id @default(autoincrement())
+  nome          String     @unique
+  descricao     String?
+  ordem Int @default(0)
+  criado_em     DateTime   @db.Timestamp(6) @default(now())
+  atualizado_em DateTime   @db.Timestamp(6) @updatedAt
+  produtos      Produto[]
+}
+
+model Produto {
+  id            Int        @id @default(autoincrement())
+  categoria_id  Int
+  categoria     Categoria @relation(fields:[categoria_id], references: [id], onDelete: Restrict)
+  nome          String
+  descricao     String?
+  preco         Decimal    @db.Decimal(10, 2)
+  imagem        String     @db.VarChar(255)
+  ativo       Boolean    @default(true)
+  ordem Int @default(0)
+  criado_em     DateTime   @db.Timestamp(6) @default(now())
+  atualizado_em DateTime   @db.Timestamp(6) @updatedAt
+
+  @@index([categoria_id])
+}
+
+
+model SessaoAdmin {
+  id            Int       @id @default(autoincrement())
+  admin_id      Int
+  admin         Admin     @relation(fields: [admin_id], references: [id], onDelete: Cascade)
+  token_hash    String @unique
+  expira_em     DateTime  @db.Timestamp(6)
+  revogado_em   DateTime? @db.Timestamp(6)
+  criado_em     DateTime  @default(now()) @db.Timestamp(6)
+
+  @@index([admin_id])
+}
+
+model TokenRedefinicaoSenha {
+  id          Int       @id @default(autoincrement())
+  admin_id    Int
+  admin       Admin     @relation(fields: [admin_id], references: [id], onDelete: Cascade)
+  token_hash  String @unique
+  expira_em   DateTime  @db.Timestamp(6)
+  usado_em    DateTime? @db.Timestamp(6)
+  criado_em   DateTime  @default(now()) @db.Timestamp(6)
+
+  @@index([admin_id])
+}
