@@ -93,6 +93,7 @@ export async function deletarCategoria(id) {
         throw error;
     }
     const response = await prisma.categoria.delete({
+        
         where: {
             id: Number(id)
         }
