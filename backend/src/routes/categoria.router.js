@@ -11,8 +11,8 @@ const router= Router();
 
 
 router.post('/',validarDados(categoriaSchema), cadastrarCategoria);
-router.get('/',buscarCategoria);
-router.put('/:id',editarCategoria);
+router.get('/', buscarCategoria);
+router.put('/:id',validarDados(categoriaSchema),editarCategoria);
 router.delete('/:id',excluirCategoria);
 
 

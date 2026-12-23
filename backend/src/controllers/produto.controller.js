@@ -4,75 +4,69 @@ import { buscarProdutoId } from "../services/produtos.service.js";
 import { atualizarProduto } from "../services/produtos.service.js";
 import { apagarProduto } from "../services/produtos.service.js";
 
-export async function criarProduto(req,res){
+export async function criarProduto(req,res,next){
     try{
         const produto= await cadastrarProdutos(req.body);
         return res.status(201).json({
-            message: 'Produto cadastrado com sucesso.',produto})
+            mensagem: 'Produto cadastrado com sucesso.',
+            dados: produto})
     }
     catch(error){
-        console.error('Erro ao cadastrar produtos:',error)
-        return res.status(error.statusCode || 500).json({
-            message: error.message || 'Erro ao cadastrar produtos.'
-        })
+        return next(error)
     }
 }
 
-export async function listarProdutos(req,res){
+export async function listarProdutos(req,res,next){
     try{
         const produtos= await BuscarProdutos();
-        return res.status(200).json(produtos);
+        return res.status(200).json({
+            mensagem: 'Produtos listados com sucesso.',
+            dados: produtos
+        });
     }
     catch(error){
-        console.error(error)
-        return res.status(error.statusCode || 500).json({
-            message: error.message || 'Erro ao buscar produtos'
-        });
+      return next(error)
     }
 }
 
-export async function listarProdutoId(req,res){
+export async function listarProdutoId(req,res,next){
     const {id}= req.params
     try{
         const produto= await buscarProdutoId(id);
-        return res.status(200).json(produto)
+        return res.status(200).json({
+            mensagem: 'Produto encontrado com sucesso.',
+            dados: produto
+        })
     }
     catch(error){
-        console.error(error);
-        return res.status(error.statusCode || 500).json({
-            message: error.message || 'Erro ao buscar produto'
-        });
+        return next(error)
     }
 }
 
-export async function editarProduto(req,res){
+export async function editarProduto(req,res,next){
     const {id}= req.params;
     try{
         const produto= await atualizarProduto(id, req.body);
         return res.status(200).json({
-            message: 'Produto atualizado com sucesso.',produto
+            message: 'Produto atualizado com sucesso.',
+            dados: produto
         })
     }
     catch(error){
-        console.error(error);
-        return res.status(error.statusCode || 500).json({
-            message: error.message || 'Erro ao atualizar produto!'
-        });
+        return next(error)
     }
 }
 
-export async function deletarProduto(req,res){
+export async function deletarProduto(req,res,next){
     const {id}= req.params;
     try{
         const produto= await apagarProduto(id);
         return res.status(200).json({
-            message:'Produto apagado com sucesso.', produto
+            mensagem: 'Produto excluído com sucesso.',
+            dados: produto
         });
     }
     catch(error){
-        console.error(error);
-        return res.status(error.statusCode || 500).json({
-            message: error.message || 'Erro ao apagar produto.'
-        });
+        return next(error)
     }
 }
