@@ -44,6 +44,7 @@ model Produto {
   descricao     String?
   preco         Decimal    @db.Decimal(10, 2)
   imagem        String     @db.VarChar(255)
+  imagem_public_id String @db.VarChar(255)
   ativo       Boolean    @default(true)
   ordem Int @default(0)
   criado_em     DateTime   @db.Timestamp(6) @default(now())
