@@ -29,6 +29,6 @@ export function enviarImagem(buffer) {
             }
         );
 
-        Readable.from(buffer).pipe(envio);
+        Readable.from([buffer]).pipe(envio);
     });
 }

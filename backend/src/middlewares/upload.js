@@ -17,7 +17,10 @@ const upload = multer({
         if (formatosPermitidos.includes(arquivo.mimetype)) {
             callback(null, true);
         } else {
-            callback(new Error('Formato de imagem não permitido.'));
+            const erro = new Error('Formato de imagem não permitido.');
+            erro.statusCode = 400;
+
+            callback(erro);
         }
     }
 });
