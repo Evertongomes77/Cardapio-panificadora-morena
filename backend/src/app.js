@@ -6,6 +6,10 @@ import { tratarErros } from './middlewares/tratarErros.js';
 import helmet from 'helmet';
 import cors from 'cors';
 import {rateLimit} from 'express-rate-limit'
+import conviteRouter from './routes/convite.router.js'
+
+
+
 
 const limiter = rateLimit({
     windowMs: 15 * 60 * 1000,
@@ -30,6 +34,9 @@ app.use(express.json({limit: '10kb'}));
 
 app.use('/categorias',categoriaRouter);
 app.use('/produtos',produtosRouter)
+app.use('/convites', conviteRouter);
+
+
 app.use(tratarErros)
 
 

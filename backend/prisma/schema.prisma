@@ -24,6 +24,7 @@ model Admin {
   atualizado_em DateTime @db.Timestamp(6) @updatedAt
   sessoes SessaoAdmin[]
   token_redefinicao TokenRedefinicaoSenha[]
+  convites_enviados ConviteAdmin[]
 }
 
 model Categoria {
@@ -75,5 +76,19 @@ model TokenRedefinicaoSenha {
   usado_em    DateTime? @db.Timestamp(6)
   criado_em   DateTime  @default(now()) @db.Timestamp(6)
 
+  @@index([admin_id])
+}
+
+model ConviteAdmin {
+  id          Int       @id @default(autoincrement())
+  email       String
+  token_hash  String    @unique
+  admin_id    Int
+  admin       Admin     @relation(fields: [admin_id], references: [id], onDelete: Restrict)
+  expira_em   DateTime  @db.Timestamp(6)
+  utilizado_em DateTime? @db.Timestamp(6)
+  criado_em   DateTime  @db.Timestamp(6) @default(now())
+
+  @@index([email])
   @@index([admin_id])
 }

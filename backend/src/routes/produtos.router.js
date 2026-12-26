@@ -9,18 +9,15 @@ import {
 } from "../controllers/produto.controller.js";
 
 import { validarDados } from "../middlewares/validarDados.js";
-import upload from "../middlewares/upload.js";
-
 import { produtoSchema } from "../schemas/produtos.schemas.js";
+import upload, { validarImagem } from "../middlewares/upload.js";
 
 const router = Router();
 
-router.post(
-    '/',
-    upload.single('imagem'),
+router.post('/', upload.single('imagem'),
+    validarImagem,
     validarDados(produtoSchema),
-    criarProduto
-);
+    criarProduto)
 
 router.get('/', listarProdutos);
 router.get('/:id', listarProdutoId);
@@ -28,9 +25,9 @@ router.get('/:id', listarProdutoId);
 router.put(
     '/:id',
     upload.single('imagem'),
+    validarImagem,
     validarDados(produtoSchema),
-    editarProduto
-);
+    editarProduto)
 
 router.delete('/:id', deletarProduto);
 
