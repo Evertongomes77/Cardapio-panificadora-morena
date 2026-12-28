@@ -5,8 +5,9 @@ import produtosRouter from './routes/produtos.router.js'
 import { tratarErros } from './middlewares/tratarErros.js';
 import helmet from 'helmet';
 import cors from 'cors';
-import {rateLimit} from 'express-rate-limit'
-import conviteRouter from './routes/convite.router.js'
+import {rateLimit} from 'express-rate-limit';
+import conviteRouter from './routes/convite.router.js';
+import authRouter from './routes/auth.router.js'
 
 
 
@@ -35,6 +36,7 @@ app.use(express.json({limit: '10kb'}));
 app.use('/categorias',categoriaRouter);
 app.use('/produtos',produtosRouter)
 app.use('/convites', conviteRouter);
+app.use('/auth',authRouter);
 
 
 app.use(tratarErros)
