@@ -1,5 +1,4 @@
-import { loginAdmin } from '../services/auth.service.js';
-import { encerrarSessao } from '../services/auth.service.js';
+import { loginAdmin, encerrarSessao } from '../services/auth.service.js';
 
 
 

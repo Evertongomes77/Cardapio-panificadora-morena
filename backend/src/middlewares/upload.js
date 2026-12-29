@@ -1,6 +1,7 @@
 
 import multer from 'multer';
 import { fileTypeFromBuffer } from 'file-type';
+import sharp from 'sharp';
 
 const upload = multer({
     storage: multer.memoryStorage(),
@@ -37,6 +38,7 @@ export async function validarImagem(req, res, next) {
 
         const tipoArquivo = await fileTypeFromBuffer(req.file.buffer);
 
+
         const formatosPermitidos = [
             'image/jpeg',
             'image/png',
@@ -50,6 +52,21 @@ export async function validarImagem(req, res, next) {
         }
 
         req.file.mimetype = tipoArquivo.mime;
+        const metadados = await sharp(req.file.buffer, {
+            limitInputPixels: 36_000_000
+        }).metadata();
+
+        if (!metadados.width || !metadados.height) {
+            return res.status(400).json({
+                mensagem: 'Não foi possível identificar as dimensões da imagem.'
+            });
+        }
+
+        if (metadados.width > 6000 || metadados.height > 6000) {
+            return res.status(400).json({
+                mensagem: 'A imagem ultrapassa as dimensões máximas permitidas.'
+            });
+        }
 
         next();
     } catch (error) {

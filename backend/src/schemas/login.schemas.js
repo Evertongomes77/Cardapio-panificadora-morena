@@ -6,5 +6,5 @@ export const loginSchema = z.object({
     }).trim().toLowerCase(),
 
     senha: z.string()
-        .min(1, 'Informe sua senha.')
+        .min(1, 'Informe sua senha.').max(128, 'A senha deve conter no máximo 128 caracteres.')
 });

@@ -4,7 +4,7 @@ import multer from 'multer';
 export function tratarErros(error, req, res, next) {
     console.error(error);
 
-    // Erros do Prisma
+
     if (error.code === 'P2002') {
         return res.status(409).json({
             mensagem: 'Já existe um registro com esses dados.'
@@ -23,7 +23,7 @@ export function tratarErros(error, req, res, next) {
         });
     }
 
-    // Erros do Multer
+
     if (error instanceof multer.MulterError) {
         if (error.code === 'LIMIT_FILE_SIZE') {
             return res.status(413).json({
@@ -36,23 +36,25 @@ export function tratarErros(error, req, res, next) {
         });
     }
 
-    // Formato de imagem não permitido
-    if (error.statusCode === 400) {
-        return res.status(400).json({
-            mensagem: error.message
-        });
-    }
 
-    // Limite de tamanho do corpo da requisição
+    if (
+    Number.isInteger(error.statusCode) &&
+    error.statusCode >= 400 &&
+    error.statusCode < 500
+) {
+    return res.status(error.statusCode).json({
+        mensagem: error.message
+    });
+}
+
+
     if (error.status === 413) {
         return res.status(413).json({
             mensagem: 'O tamanho dos dados enviados ultrapassa o limite permitido.'
         });
     }
 
-    return res.status(error.statusCode || 500).json({
-        mensagem: error.statusCode
-            ? error.message
-            : 'Erro interno do servidor.'
+    return res.status(500).json({
+        mensagem: 'Erro interno do servidor.'
     });
 }

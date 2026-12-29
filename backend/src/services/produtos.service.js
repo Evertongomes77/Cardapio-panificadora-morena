@@ -5,7 +5,17 @@ import { enviarImagem } from "./imagem.service.js";
 
 async function excluirImagem(publicId) {
     try {
-        await cloudinary.uploader.destroy(publicId);
+        const resultado = await cloudinary.uploader.destroy(publicId);
+
+        if (
+            resultado.result !== 'ok' &&
+            resultado.result !== 'not found'
+        ) {
+            console.error(
+                `Falha ao excluir imagem ${publicId}:`,
+                resultado
+            );
+        }
     } catch (erro) {
         console.error(
             `Não foi possível excluir a imagem ${publicId}:`,

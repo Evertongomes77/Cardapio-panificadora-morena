@@ -22,6 +22,10 @@ export function enviarImagem(buffer) {
                     return reject(erro);
                 }
 
+                if (!resultado?.secure_url || !resultado?.public_id) {
+                    return reject(new Error('O Cloudinary não retornou os dados da imagem.'));
+                }
+
                 resolve({
                     url: resultado.secure_url,
                     publicId: resultado.public_id

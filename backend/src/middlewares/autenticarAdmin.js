@@ -12,10 +12,9 @@ export async function autenticarAdmin(req, res, next) {
         }
 
         const token = autorizacao.slice(7);
-
-        if (!token) {
+        if (!/^[a-f0-9]{64}$/i.test(token)) {
             return res.status(401).json({
-                mensagem: 'Token não informado.'
+                mensagem: 'Token inválido.'
             });
         }
 

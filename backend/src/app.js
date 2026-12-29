@@ -7,7 +7,8 @@ import helmet from 'helmet';
 import cors from 'cors';
 import {rateLimit} from 'express-rate-limit';
 import conviteRouter from './routes/convite.router.js';
-import authRouter from './routes/auth.router.js'
+import authRouter from './routes/auth.router.js';
+import recuperacaoSenhaRouter from './routes/recuperacaoSenha.router.js';
 
 
 
@@ -17,7 +18,9 @@ const limiter = rateLimit({
     limit: 100,
     message: {
         mensagem: 'Muitas requisições. Tente novamente mais tarde.'
-    }
+    },
+    standardHeaders: 'draft-8',
+    legacyHeaders: false
 });
 
 
@@ -37,6 +40,7 @@ app.use('/categorias',categoriaRouter);
 app.use('/produtos',produtosRouter)
 app.use('/convites', conviteRouter);
 app.use('/auth',authRouter);
+app.use('/auth/recuperacao', recuperacaoSenhaRouter);
 
 
 app.use(tratarErros)
